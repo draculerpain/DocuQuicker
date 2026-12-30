@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuQuick — Chuẩn hóa báo cáo học thuật · Tết rực rỡ</title>
+  <meta name="description" content="Landing page giới thiệu DocuQuick: chuẩn hóa báo cáo học thuật cho 164 trường Việt Nam, phong cách Tết lãng mạn" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { serif: ['"Be Vietnam Pro"', 'sans-serif'], sans: ['Inter', 'sans-serif'] },
+          colors: {
+            tet: { red: '#c81e3d', gold: '#f4c542', pink: '#ff6b9d', peach: '#ffb3c1', cream: '#fff7e6', jade: '#2d7a4f' }
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'float-fast': 'float 4s ease-in-out infinite',
+            'petal-fall': 'petalFall 16s linear infinite',
+            'sparkle': 'sparkle 2s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.8s ease-out forwards'
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
+            petalFall: { '0%': { transform: 'translateY(-10vh) rotate(0deg)', opacity: '0.9' }, '100%': { transform: 'translateY(110vh) rotate(360deg)', opacity: '0' } },
+            sparkle: { '0%,100%': { opacity: '0.4', transform: 'scale(0.8)' }, '50%': { opacity: '1', transform: 'scale(1.3)' } },
+            fadeUp: { '0%': { opacity: '0', transform: 'translateY(24px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .petal { position: fixed; top: -10vh; font-size: 1.2rem; pointer-events: none; z-index: 0; animation: petalFall 16s linear infinite; }
+    .lantern { animation: float-slow 6s ease-in-out infinite; }
+    .gradient-text { background: linear-gradient(135deg, #c81e3d 0%, #ff6b9d 50%, #f4c542 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-amber-50 to-rose-100 dark:from-gray-950 dark:via-rose-950 dark:to-gray-900 text-gray-900 dark:text-gray-100 min-h-screen overflow-x-hidden">
+  <audio id="bgMusic" loop src="assets/mp3/musicintro.mp3"></audio>
+  <div id="petals" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/30 dark:border-white/10 bg-white/70 dark:bg-gray-950/70 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2.5 font-serif font-bold text-xl text-tet-red">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-tet-red to-tet-gold flex items-center justify-center text-white text-lg shadow-md">🌸</span>
+          DocuQuick
+        </a>
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700 dark:text-gray-200">
+          <a href="#features" class="hover:text-tet-red transition">Tính năng</a>
+          <a href="#how" class="hover:text-tet-red transition">Cách dùng</a>
+          <a href="#universities" class="hover:text-tet-red transition">Thư viện trường</a>
+          <a href="#compare" class="hover:text-tet-red transition">So sánh</a>
+          <a href="#faq" class="hover:text-tet-red transition">FAQ</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="w-8 h-8 rounded-lg bg-white/70 dark:bg-gray-800/70 text-gray-600 dark:text-gray-200 flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 transition">
+            <i class="fa-solid fa-moon text-sm"></i>
+          </button>
+          <button id="musicToggle" class="w-8 h-8 rounded-lg bg-white/70 dark:bg-gray-800/70 text-gray-600 dark:text-gray-200 flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 transition">
+            <i class="fa-solid fa-music text-sm"></i>
+          </button>
+          <a href="#download" class="rounded-lg bg-gradient-to-r from-tet-red to-tet-pink px-4 py-2 text-sm font-semibold text-white shadow-md hover:shadow-lg transition">Tải xuống</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative min-h-screen flex items-center justify-center pt-20 pb-20 px-4 overflow-hidden">
+    <div class="absolute top-24 left-8 text-5xl lantern opacity-80">🏮</div>
+    <div class="absolute top-32 right-12 text-6xl lantern opacity-90" style="animation-delay: 1.5s">🏮</div>
+    <div class="absolute bottom-24 left-1/4 text-4xl lantern opacity-70" style="animation-delay: 3s">✨</div>
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center relative z-10">
+      <div class="reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 dark:bg-gray-900/60 border border-tet-red/30 text-tet-red dark:text-tet-peach text-xs font-semibold mb-6 uppercase tracking-widest glass">
+          <span class="relative flex h-2 w-2 rounded-full bg-tet-gold animate-pulse"></span>
+          Release 2.0 · 164 trường · Tết rực rỡ
+        </div>
+        <h1 class="font-serif text-4xl md:text-6xl font-bold text-balance leading-tight mb-6">
+          <span class="gradient-text">Chuẩn hóa báo cáo</span><br />
+          <span class="text-gray-900 dark:text-white">trong một lần bấm</span>
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-200 mb-8 leading-relaxed font-light">
+          Kéo thả bản nháp <strong class="text-tet-red">.docx</strong>, <strong class="text-tet-red">.md</strong> hoặc <strong class="text-tet-red">.txt</strong>.
+          DocuQuick tự động áp dụng lề, font chữ, giãn dòng, bìa đôi kèm logo, mục lục và đánh số trang đúng chuẩn từng trường.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#download" class="rounded-2xl bg-gradient-to-r from-tet-red to-tet-pink px-7 py-3.5 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-105 transition transform flex items-center justify-center gap-2">
+            <i class="fa-solid fa-download"></i> Tải ứng dụng
+          </a>
+          <a href="#features" class="rounded-2xl bg-white/80 dark:bg-gray-900/80 px-7 py-3.5 text-sm font-semibold text-tet-red border border-tet-red/30 hover:bg-white dark:hover:bg-gray-800 transition glass flex items-center justify-center gap-2">
+            Xem tính năng <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2 rounded-3xl overflow-hidden shadow-2xl border border-white/40 dark:border-white/10 bg-white/60 dark:bg-gray-900/60 glass">
+        <video class="w-full h-auto" controls poster="assets/video/videointro.mp4">
+          <source src="assets/video/videointro.mp4" type="video/mp4" />
+        </video>
+        <div class="p-4 text-center text-sm text-gray-600 dark:text-gray-300">Video giới thiệu DocuQuick</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-white/30 dark:border-white/10 bg-white/40 dark:bg-gray-950/40 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="reveal p-4 rounded-2xl bg-gradient-to-br from-rose-50 to-amber-50 dark:from-gray-900 dark:to-rose-900/20 border border-rose-100 dark:border-rose-800/30">
+          <div class="text-tet-red text-2xl font-bold">164</div>
+          <div class="text-xs font-medium text-gray-600 dark:text-gray-400 mt-1">Trường ĐH, HV, CĐ VN</div>
+        </div>
+        <div class="reveal reveal-delay-1 p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-rose-50 dark:from-gray-900 dark:to-amber-900/20 border border-amber-100 dark:border-amber-800/30">
+          <div class="text-tet-gold text-2xl font-bold">53</div>
+          <div class="text-xs font-medium text-gray-600 dark:text-gray-400 mt-1">Logo PNG cache sẵn</div>
+        </div>
+        <div class="reveal reveal-delay-2 p-4 rounded-2xl bg-gradient-to-br from-pink-50 to-rose-50 dark:from-gray-900 dark:to-pink-900/20 border border-pink-100 dark:border-pink-800/30">
+          <div class="text-tet-pink text-2xl font-bold">4</div>
+          <div class="text-xs font-medium text-gray-600 dark:text-gray-400 mt-1">Ngôn ngữ: VI, EN, JA, ZH</div>
+        </div>
+        <div class="reveal reveal-delay-3 p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-gray-900 dark:to-emerald-900/20 border border-emerald-100 dark:border-emerald-800/30">
+          <div class="text-tet-jade text-2xl font-bold">Offline</div>
+          <div class="text-xs font-medium text-gray-600 dark:text-gray-400 mt-1">Xử lý trên máy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-balance text-gray-900 dark:text-white mb-4">Tính năng nổi bật</h2>
+        <p class="text-gray-600 dark:text-gray-300">Xây dựng riêng cho báo cáo môn học, đồ án và khóa luận tại Việt Nam.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal p-7 rounded-3xl bg-gradient-to-br from-rose-50 to-amber-50 dark:from-gray-900 dark:to-rose-900/20 border border-rose-100 dark:border-rose-800/30 hover:shadow-xl transition group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tet-red to-tet-pink flex items-center justify-center text-white text-lg mb-4 shadow-md group-hover:scale-110 transition transform">⚡</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">1-Click Zero-Config</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Chọn trường, kéo thả bản nháp và bấm chuẩn hóa. Lề, font, cỡ chữ, giãn dòng áp dụng tự động.</p>
+        </div>
+        <div class="reveal reveal-delay-1 p-7 rounded-3xl bg-gradient-to-br from-amber-50 to-rose-50 dark:from-gray-900 dark:to-amber-900/20 border border-amber-100 dark:border-amber-800/30 hover:shadow-xl transition group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tet-gold to-amber-500 flex items-center justify-center text-white text-lg mb-4 shadow-md group-hover:scale-110 transition transform">🏛️</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">Thư viện 164 trường</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Tìm kiếm không dấu tiếng Việt, phân nhóm theo miền và trạng thái chuẩn công bố.</p>
+        </div>
+        <div class="reveal reveal-delay-2 p-7 rounded-3xl bg-gradient-to-br from-pink-50 to-rose-50 dark:from-gray-900 dark:to-pink-900/20 border border-pink-100 dark:border-pink-800/30 hover:shadow-xl transition group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tet-pink to-rose-400 flex items-center justify-center text-white text-lg mb-4 shadow-md group-hover:scale-110 transition transform">📄</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">Bìa đôi & logo</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Dựng bìa chính và bìa phụ khung đôi chuẩn trường, chèn logo từ kho 53 PNG.</p>
+        </div>
+        <div class="reveal p-7 rounded-3xl bg-gradient-to-br from-rose-50 to-pink-50 dark:from-gray-900 dark:to-rose-900/20 border border-rose-100 dark:border-rose-800/30 hover:shadow-xl transition group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tet-red to-tet-pink flex items-center justify-center text-white text-lg mb-4 shadow-md group-hover:scale-110 transition transform">📑</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">Mục lục & danh mục</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Điền sẵn Mục lục, Danh mục Bảng và Hình với dot leaders và cờ updateFields.</p>
+        </div>
+        <div class="reveal reveal-delay-1 p-7 rounded-3xl bg-gradient-to-br from-amber-50 to-emerald-50 dark:from-gray-900 dark:to-amber-900/20 border border-amber-100 dark:border-amber-800/30 hover:shadow-xl transition group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tet-gold to-tet-jade flex items-center justify-center text-white text-lg mb-4 shadow-md group-hover:scale-110 transition transform">📖</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">Tách section số trang</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Trang bìa không số, phần đầu số La Mã (i, ii, iii), phần nội dung bắt đầu từ trang 1.</p>
+        </div>
+        <div class="reveal reveal-delay-2 p-7 rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-gray-900 dark:to-emerald-900/20 border border-emerald-100 dark:border-emerald-800/30 hover:shadow-xl transition group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tet-jade to-teal-500 flex items-center justify-center text-white text-lg mb-4 shadow-md group-hover:scale-110 transition transform">🔧</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">Smart Audit & Auto-Fix</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Đánh số lại caption, đồng bộ tham chiếu chéo, tblHeader và cantSplit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="py-20 px-4 bg-white/40 dark:bg-gray-950/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-balance text-gray-900 dark:text-white mb-4">Cách sử dụng</h2>
+        <p class="text-gray-600 dark:text-gray-300">Chỉ 3 bước đơn giản để có báo cáo chuẩn trường.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="reveal text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-tet-red to-tet-pink flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-lg">1</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">Chọn trường</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Tìm kiếm trong thư viện 164 trường, chọn trường bạn cần áp dụng chuẩn.</p>
+        </div>
+        <div class="reveal reveal-delay-1 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-tet-gold to-amber-500 flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-lg">2</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">Kéo thả tệp</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Thả bản nháp .docx, .md hoặc .txt vào ứng dụng.</p>
+        </div>
+        <div class="reveal reveal-delay-2 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-tet-jade to-teal-500 flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-lg">3</div>
+          <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-2">Chuẩn hóa ngay</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Nhấn nút và nhận file _chuan.docx đã chuẩn hóa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-balance text-gray-900 dark:text-white mb-4">Trước và sau khi chuẩn hóa</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="reveal p-8 rounded-3xl border border-red-100 dark:border-red-900/30 bg-white/70 dark:bg-gray-900/70 glass">
+          <h3 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-sm font-semibold mb-6">Bản nháp thô</h3>
+          <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-red-500 mt-1"></i><span>Lẫn lộn font, cỡ chữ, giãn dòng, khoảng trắng thừa.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-red-500 mt-1"></i><span>Chưa có bìa đôi khung chuẩn trường hoặc thiếu logo.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-red-500 mt-1"></i><span>Đánh số trang liền mạch từ bìa đến cuối.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-red-500 mt-1"></i><span>Caption Hình/Bảng nhảy số, lệch tham chiếu chéo.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-red-500 mt-1"></i><span>Bảng dài bị cắt dòng, mất tiêu đề khi qua trang.</span></li>
+          </ul>
+        </div>
+        <div class="reveal reveal-delay-1 p-8 rounded-3xl border border-green-100 dark:border-green-900/30 bg-white/70 dark:bg-gray-900/70 glass">
+          <h3 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-sm font-semibold mb-6">File đã chuẩn hóa</h3>
+          <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i><span>Đồng nhất 100% lề, font, cỡ chữ, giãn dòng theo trường.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i><span>Hai trang bìa giống hệt nhau kèm logo sắc nét.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i><span>Tách section rõ ràng: bìa → La Mã → Ả Rập.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i><span>Đồng bộ lại caption, cross-ref và Mục lục/Danh mục.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i><span>Tự lặp tiêu đề bảng (tblHeader) và chống cắt dòng.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="universities" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-balance text-gray-900 dark:text-white mb-4">Thư viện trường hỗ trợ</h2>
+        <p class="text-gray-600 dark:text-gray-300">Tìm kiếm nhanh không dấu hoặc lọc theo khu vực.</p>
+      </div>
+      <div class="flex flex-wrap gap-4 justify-center mb-8 reveal">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input id="uniFilter" type="text" placeholder="Tìm trường (vd: bach khoa, NEU...)" class="w-64 pl-9 pr-3 py-2.5 rounded-2xl border border-rose-200 dark:border-rose-800/30 bg-white/70 dark:bg-gray-900/70 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tet-red transition glass" />
+        </div>
+        <div class="flex gap-1 rounded-2xl border border-rose-200 dark:border-rose-800/30 bg-white/70 dark:bg-gray-900/70 p-0.5 glass">
+          <button class="region-btn active px-4 py-1.5 rounded-xl text-sm font-medium bg-gradient-to-r from-tet-red to-tet-pink text-white" data-region="all">Tất cả</button>
+          <button class="region-btn px-4 py-1.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-rose-100 dark:hover:bg-gray-800 transition" data-region="north">Miền Bắc</button>
+          <button class="region-btn px-4 py-1.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-rose-100 dark:hover:bg-gray-800 transition" data-region="central">Miền Trung</button>
+          <button class="region-btn px-4 py-1.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-rose-100 dark:hover:bg-gray-800 transition" data-region="south">Miền Nam</button>
+        </div>
+      </div>
+      <div id="uniGrid" class="grid md:grid-cols-4 gap-3"></div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-20 px-4 bg-white/40 dark:bg-gray-950/40">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-balance text-center text-gray-900 dark:text-white mb-12 reveal">Câu hỏi thường gặp</h2>
+      <div class="space-y-3" id="faqList">
+        <details class="reveal group border border-rose-200 dark:border-rose-800/30 rounded-2xl bg-white/70 dark:bg-gray-900/70 glass">
+          <summary class="list-none p-5 flex justify-between items-center cursor-pointer font-medium text-gray-900 dark:text-white hover:text-tet-red transition">
+            Dữ liệu có bị tải lên máy chủ không?
+            <i class="fa-solid fa-chevron-down text-gray-400 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm text-gray-600 dark:text-gray-300">Không. Toàn bộ xử lý diễn ra offline ngay trên máy của bạn.</p>
+        </details>
+        <details class="reveal reveal-delay-1 group border border-rose-200 dark:border-rose-800/30 rounded-2xl bg-white/70 dark:bg-gray-900/70 glass">
+          <summary class="list-none p-5 flex justify-between items-center cursor-pointer font-medium text-gray-900 dark:text-white hover:text-tet-red transition">
+            File Word cũ đuôi .doc có dùng được không?
+            <i class="fa-solid fa-chevron-down text-gray-400 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm text-gray-600 dark:text-gray-300">Cần chuyển sang .docx trước bằng Microsoft Word hoặc LibreOffice.</p>
+        </details>
+        <details class="reveal reveal-delay-2 group border border-rose-200 dark:border-rose-800/30 rounded-2xl bg-white/70 dark:bg-gray-900/70 glass">
+          <summary class="list-none p-5 flex justify-between items-center cursor-pointer font-medium text-gray-900 dark:text-white hover:text-tet-red transition">
+            Công thức toán học và định dạng gốc có được giữ lại không?
+            <i class="fa-solid fa-chevron-down text-gray-400 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm text-gray-600 dark:text-gray-300">Có. In đậm, nghiêng, gạch chân, hyperlink và công thức OMML đều được bảo toàn.</p>
+        </details>
+        <details class="reveal reveal-delay-3 group border border-rose-200 dark:border-rose-800/30 rounded-2xl bg-white/70 dark:bg-gray-900/70 glass">
+          <summary class="list-none p-5 flex justify-between items-center cursor-pointer font-medium text-gray-900 dark:text-white hover:text-tet-red transition">
+            Trả phí hay miễn phí?
+            <i class="fa-solid fa-chevron-down text-gray-400 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm text-gray-600 dark:text-gray-300">DocuQuick là ứng dụng desktop mã nguồn mở, xử lý hoàn toàn offline.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="py-16 px-4"><div class="max-w-4xl mx-auto text-center reveal"><h2 class="font-serif text-3xl md:text-4xl font-bold text-balance text-gray-900 dark:text-white mb-4">Sẵn sàng chuẩn hóa báo cáo?</h2><p class="text-gray-600 dark:text-gray-300 mb-6">Tải DocuQuick và bắt đầu ngay hôm nay.</p><a href="#" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-tet-red to-tet-pink px-8 py-4 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-105 transition transform"><i class="fa-solid fa-download"></i> Tải xuống</a></div></section>`n<footer class="border-t border-white/30 dark:border-white/10 py-8 px-4 bg-white/40 dark:bg-gray-950/40 glass">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600 dark:text-gray-300">
+      <div>🌸 DocuQuick · Tết rực rỡ 2026</div>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-tet-red transition">Điều khoản</a>
+        <a href="#" class="hover:text-tet-red transition">Bảo mật</a>
+        <a href="#" class="hover:text-tet-red transition">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement
+    const themeToggle = document.getElementById('themeToggle')
+    const savedTheme = localStorage.getItem('theme')
+    if (savedTheme) root.classList.toggle('dark', savedTheme === 'dark')
+    themeToggle.addEventListener('click', () => {
+      const isDark = root.classList.toggle('dark')
+      localStorage.setItem('theme', isDark ? 'dark' : 'light')
+      themeToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun text-sm"></i>' : '<i class="fa-solid fa-moon text-sm"></i>'
+    })
+
+    const music = document.getElementById('bgMusic')
+    const musicToggle = document.getElementById('musicToggle')
+    let musicStarted = false
+    musicToggle.addEventListener('click', () => {
+      if (!musicStarted) {
+        music.play().then(() => { musicStarted = true }).catch(() => {})
+      }
+      if (music.paused) {
+        music.play()
+        musicToggle.innerHTML = '<i class="fa-solid fa-pause text-sm"></i>'
+      } else {
+        music.pause()
+        musicToggle.innerHTML = '<i class="fa-solid fa-music text-sm"></i>'
+      }
+    })
+
+    const stripAccents = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
+    const universities = [
+      { code: 'HUST', name: 'ĐH Bách khoa Hà Nội', region: 'north' },
+      { code: 'NEU', name: 'ĐH Kinh tế Quốc dân', region: 'north' },
+      { code: 'FTU', name: 'ĐH Ngoại thương', region: 'north' },
+      { code: 'UET', name: 'ĐH Công nghệ - ĐHQGHN', region: 'north' },
+      { code: 'PTIT', name: 'HV Công nghệ Bưu chính Viễn thông', region: 'north' },
+      { code: 'FPT', name: 'ĐH FPT', region: 'north' },
+      { code: 'DUT', name: 'ĐH Bách khoa - ĐH Đà Nẵng', region: 'central' },
+      { code: 'HCMUT', name: 'ĐH Bách khoa TP.HCM', region: 'south' },
+      { code: 'UEH', name: 'ĐH Kinh tế TP.HCM', region: 'south' },
+      { code: 'UIT', name: 'ĐH Công nghệ Thông tin - ĐHQG TP.HCM', region: 'south' },
+      { code: 'CTU', name: 'ĐH Cần Thơ', region: 'south' },
+      { code: 'RMIT', name: 'RMIT Việt Nam', region: 'south' }
+    ]
+    let currentRegion = 'all'
+    const uniGrid = document.getElementById('uniGrid')
+    const uniFilter = document.getElementById('uniFilter')
+    function renderUnis() {
+      const needle = stripAccents(uniFilter.value.trim())
+      if (!needle) {
+        uniGrid.innerHTML = '<div class="col-span-full text-center py-8 text-sm text-gray-500 dark:text-gray-400">Nhập tên trường để kiểm tra hỗ trợ.</div>';
+        return;
+      }
+      const items = universities.filter((u) => (currentRegion === 'all' || u.region === currentRegion) && stripAccents(u.code + ' ' + u.name).includes(needle))
+      uniGrid.innerHTML = items.length
+        ? items.map((u) => `<div class="p-3 rounded-2xl border border-rose-200 dark:border-rose-800/30 bg-white/70 dark:bg-gray-900/70 glass"><div class="text-xs font-bold text-gray-900 dark:text-white">${u.code}</div><div class="text-xs text-gray-600 dark:text-gray-400 mt-1">${u.name}</div><span class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-100 dark:border-green-800"><i class="fa-solid fa-circle-check"></i> Chuẩn công bố</span></div>`).join('')
+        : `<div class="col-span-full text-center py-4 text-sm text-gray-600 dark:text-gray-400">Không tìm thấy trường phù hợp.</div>`
+    }
+    uniFilter.addEventListener('input', renderUnis)
+    document.querySelectorAll('.region-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.region-btn').forEach((t) => { t.classList.remove('bg-gradient-to-r', 'from-tet-red', 'to-tet-pink', 'text-white'); t.classList.add('text-gray-600', 'dark:text-gray-300') })
+        btn.classList.remove('text-gray-600', 'dark:text-gray-300')
+        btn.classList.add('bg-gradient-to-r', 'from-tet-red', 'to-tet-pink', 'text-white')
+        currentRegion = btn.dataset.region
+        renderUnis()
+      })
+    })
+    renderUnis()
+
+    document.querySelectorAll('[data-cmd]').forEach((card) => {
+      card.addEventListener('click', () => {
+        navigator.clipboard.writeText(card.dataset.cmd)
+        const icon = card.querySelector('i')
+        icon.classList.remove('fa-copy')
+        icon.classList.add('fa-check', 'text-white')
+        setTimeout(() => { icon.classList.remove('fa-check', 'text-white'); icon.classList.add('fa-copy') }, 1400)
+      })
+    })
+
+    const petalsContainer = document.getElementById('petals')
+    const petalEmojis = ['🌸', ' 🌸 ', '✨', '♥️', '🏮']
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div')
+      p.className = 'petal'
+      p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)]
+      p.style.left = Math.random() * 100 + 'vw'
+      p.style.animationDelay = Math.random() * 16 + 's'
+      p.style.animationDuration = (Math.random() * 8 + 10) + 's'
+      p.style.fontSize = (Math.random() * 0.8 + 0.9) + 'rem'
+      petalsContainer.appendChild(p)
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.15 })
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+  </script>
+<!-- Tet decorations -->
+<div class="fixed left-4 top-1/3 z-20 hidden md:block text-center">
+  <div class="bg-red-700 text-yellow-100 font-serif font-bold text-lg px-3 py-6 rounded-lg shadow-xl border-2 border-yellow-400" style="writing-mode: vertical-rl;">Thịt mỡ, dưa hành, câu đối đỏ</div>
+</div>
+<div class="fixed right-4 top-1/3 z-20 hidden md:block text-center space-y-2">
+  <div class="bg-red-700 text-yellow-100 font-serif font-bold text-lg px-3 py-6 rounded-lg shadow-xl border-2 border-yellow-400" style="writing-mode: vertical-rl;">Nêu cao tràng pháo bánh chưng xanh</div>
+</div>
+<div class="fixed left-6 bottom-6 z-20 hidden md:block text-6xl">🧨</div>
+
+<!-- New Year popup -->
+<div id="nyPopup" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/60">
+  <div class="relative bg-gradient-to-br from-red-600 to-amber-500 text-white rounded-3xl p-10 max-w-md mx-4 shadow-2xl text-center">
+    <button id="nyClose" class="absolute top-3 right-4 text-white/80 hover:text-white text-2xl">&times;</button>
+    <div class="text-6xl mb-4">🎆</div>
+    <h2 class="font-serif text-3xl font-bold mb-2">Chúc Mừng Năm Mới!</h2>
+    <p class="text-white/90 mb-6">An khang thịnh vượng, vạn sự như ý. Chúc bạn một năm mới rực rỡ và đầy yêu thương.</p>
+    <button id="nyOk" class="rounded-2xl bg-white text-red-600 px-6 py-3 font-semibold shadow hover:scale-105 transition">Đóng</button>
+  </div>
+</div>
+<canvas id="fireworks" class="fixed inset-0 z-[9998] pointer-events-none"></canvas>
+
+<script>
+(function(){
+  const popup = document.getElementById('nyPopup');
+  popup.classList.remove('hidden');
+  popup.classList.add('flex');
+  function closePopup(){ popup.classList.add('hidden'); popup.classList.remove('flex'); }
+  document.getElementById('nyClose').addEventListener('click', closePopup);
+  document.getElementById('nyOk').addEventListener('click', closePopup);
+
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const particles = [];
+  function spawn(){
+    const x = Math.random()*canvas.width;
+    const y = Math.random()*canvas.height*0.5;
+    const colors = ['#ff3b5c','#ffd166','#06d6a0','#4cc9f0','#f72585'];
+    for (let i=0;i<40;i++){
+      const a = Math.random()*Math.PI*2;
+      const v = Math.random()*4+2;
+      particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:60,color:colors[Math.floor(Math.random()*colors.length)]});
+    }
+  }
+  setInterval(spawn, 900);
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (let i=particles.length-1;i>=0;i--){
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life--;
+      ctx.globalAlpha = p.life/60;
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x,p.y,2,0,Math.PI*2); ctx.fill();
+      if (p.life<=0) particles.splice(i,1);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+</body>
+</html>
