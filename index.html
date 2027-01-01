@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -66,8 +66,12 @@
           <a href="#universities" class="hover:text-tet-red transition">Thư viện trường</a>
           <a href="#compare" class="hover:text-tet-red transition">So sánh</a>
           <a href="#faq" class="hover:text-tet-red transition">FAQ</a>
+          <a href="docs.html" class="text-tet-red dark:text-tet-peach font-semibold hover:opacity-80 transition flex items-center gap-1.5"><i class="fa-solid fa-book-open text-xs"></i> Hướng dẫn chi tiết</a>
         </div>
         <div class="flex items-center gap-3">
+          <a href="docs.html" title="Tài liệu hướng dẫn sử dụng" class="md:hidden w-8 h-8 rounded-lg bg-white/70 dark:bg-gray-800/70 text-tet-red dark:text-tet-peach flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 transition">
+            <i class="fa-solid fa-book-open text-sm"></i>
+          </a>
           <button id="themeToggle" class="w-8 h-8 rounded-lg bg-white/70 dark:bg-gray-800/70 text-gray-600 dark:text-gray-200 flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 transition">
             <i class="fa-solid fa-moon text-sm"></i>
           </button>
@@ -98,12 +102,12 @@
           Kéo thả bản nháp <strong class="text-tet-red">.docx</strong>, <strong class="text-tet-red">.md</strong> hoặc <strong class="text-tet-red">.txt</strong>.
           DocuQuick tự động áp dụng lề, font chữ, giãn dòng, bìa đôi kèm logo, mục lục và đánh số trang đúng chuẩn từng trường.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4">
+        <div class="flex flex-col sm:flex-row flex-wrap gap-4">
           <a href="#download" class="rounded-2xl bg-gradient-to-r from-tet-red to-tet-pink px-7 py-3.5 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-105 transition transform flex items-center justify-center gap-2">
             <i class="fa-solid fa-download"></i> Tải ứng dụng
           </a>
-          <a href="#features" class="rounded-2xl bg-white/80 dark:bg-gray-900/80 px-7 py-3.5 text-sm font-semibold text-tet-red border border-tet-red/30 hover:bg-white dark:hover:bg-gray-800 transition glass flex items-center justify-center gap-2">
-            Xem tính năng <i class="fa-solid fa-arrow-right"></i>
+          <a href="docs.html" class="rounded-2xl bg-white/80 dark:bg-gray-900/80 px-7 py-3.5 text-sm font-semibold text-tet-red dark:text-tet-peach border border-tet-red/30 hover:bg-white dark:hover:bg-gray-800 transition glass flex items-center justify-center gap-2">
+            <i class="fa-solid fa-book-open"></i> Hướng dẫn sử dụng
           </a>
         </div>
       </div>
@@ -203,6 +207,11 @@
           <p class="text-sm text-gray-600 dark:text-gray-300">Nhấn nút và nhận file _chuan.docx đã chuẩn hóa.</p>
         </div>
       </div>
+      <div class="mt-12 text-center reveal">
+        <a href="docs.html" class="inline-flex items-center gap-2 rounded-2xl bg-white/85 dark:bg-gray-900/85 px-6 py-3 text-sm font-semibold text-tet-red dark:text-tet-peach border border-tet-red/30 hover:bg-white dark:hover:bg-gray-800 shadow-sm hover:shadow transition glass">
+          <i class="fa-solid fa-book-open"></i> Xem tài liệu hướng dẫn chi tiết từ A–Z <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -294,10 +303,12 @@
     </div>
   </section>
 
-  <section id="download" class="py-16 px-4"><div class="max-w-4xl mx-auto text-center reveal"><h2 class="font-serif text-3xl md:text-4xl font-bold text-balance text-gray-900 dark:text-white mb-4">Sẵn sàng chuẩn hóa báo cáo?</h2><p class="text-gray-600 dark:text-gray-300 mb-6">Tải DocuQuick và bắt đầu ngay hôm nay.</p><a href="https://drive.google.com/file/d/1DlqKadqz0-ZDw8lZwUESXdcYDrPpuW5g/view?usp=sharing" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-tet-red to-tet-pink px-8 py-4 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-105 transition transform"><i class="fa-solid fa-download"></i> Tải xuống</a></div></section>`n<footer class="border-t border-white/30 dark:border-white/10 py-8 px-4 bg-white/40 dark:bg-gray-950/40 glass">
+  <section id="download" class="py-16 px-4"><div class="max-w-4xl mx-auto text-center reveal"><h2 class="font-serif text-3xl md:text-4xl font-bold text-balance text-gray-900 dark:text-white mb-4">Sẵn sàng chuẩn hóa báo cáo?</h2><p class="text-gray-600 dark:text-gray-300 mb-6">Tải DocuQuick và bắt đầu ngay hôm nay.</p><div class="flex flex-wrap justify-center gap-4"><a href="https://drive.google.com/file/d/1DlqKadqz0-ZDw8lZwUESXdcYDrPpuW5g/view?usp=sharing" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-tet-red to-tet-pink px-8 py-4 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-105 transition transform"><i class="fa-solid fa-download"></i> Tải xuống</a><a href="docs.html" class="inline-flex items-center gap-2 rounded-2xl bg-white/80 dark:bg-gray-900/80 px-7 py-4 text-sm font-semibold text-tet-red dark:text-tet-peach border border-tet-red/30 hover:bg-white dark:hover:bg-gray-800 transition glass"><i class="fa-solid fa-book-open"></i> Đọc hướng dẫn</a></div></div></section>
+  <footer class="border-t border-white/30 dark:border-white/10 py-8 px-4 bg-white/40 dark:bg-gray-950/40 glass">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600 dark:text-gray-300">
       <div>🌸 DocuQuick · Tết rực rỡ 2026</div>
       <div class="flex gap-4">
+        <a href="docs.html" class="hover:text-tet-red transition font-medium">Hướng dẫn sử dụng</a>
         <a href="#" class="hover:text-tet-red transition">Điều khoản</a>
         <a href="#" class="hover:text-tet-red transition">Bảo mật</a>
         <a href="#" class="hover:text-tet-red transition">Liên hệ</a>
