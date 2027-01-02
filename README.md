@@ -67,3 +67,14 @@ Tệp thực thi đơn độc lập sau khi build sẽ nằm tại `dist/DocuQui
 - `docuquick/theme.py` — Giao diện Light / Dark QSS hiện đại
 - `docuquick/ui/main_window.py` — Giao diện chính 4 trang (Chuẩn hóa, Thư viện trường, Xử lý hàng loạt, Cài đặt)
 - `tests/test_docuquick.py` — Bộ kiểm thử tự động
+
+## Phát hành (Release)
+
+### v2.0 (2027-01-02)
+- Ứng dụng desktop PySide6 + python-docx chuẩn hóa báo cáo học thuật cho 164 trường VN.
+- Thư viện 164 trường, tìm kiếm không dấu, 142 logo cache sẵn.
+- Trang bìa kép (Mặt 1 & Mặt 2), viền tùy chỉnh, logo trường, xem trước A4 trực tiếp.
+- Tự động xoay Landscape cho ảnh rộng / bảng ≥6 cột, giữ số trang liên tục.
+- Mục lục, Danh mục Bảng, Danh mục Hình tự động với dot leaders & updateFields.
+- Smart Audit & Auto-Fix: đánh số lại caption, đồng bộ cross-reference, cảnh báo font cũ/footnote/VML.
+- Đa ngôn ngữ (vi/en/ja/zh), Light/Dark mode, Batch Mode, Ticket hỗ trợ.
